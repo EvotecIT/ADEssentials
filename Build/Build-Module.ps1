@@ -10,6 +10,10 @@
 
 Import-Module PSPublishModule -MinimumVersion '3.0.164' -Force -ErrorAction Stop
 
+if (-not (Get-Command New-ConfigurationModule -ErrorAction Stop).Parameters.ContainsKey('HelpersOnly')) {
+    throw 'Building ADEssentials requires a PSPublishModule version with New-ConfigurationModule -HelpersOnly.'
+}
+
 Invoke-ModuleBuild -ModuleName 'ADEssentials' {
     # Usual defaults as per standard module
     $Manifest = [ordered] @{
@@ -35,12 +39,19 @@ Invoke-ModuleBuild -ModuleName 'ADEssentials' {
     }
     New-ConfigurationManifest @Manifest
 
-    New-ConfigurationModule -Type RequiredModule -Name 'PSSharedGoods' -Version 'Latest' -Guid Auto -VersionSource PSGallery
-    New-ConfigurationModule -Type RequiredModule -Name 'PSWriteColor' -Version 'Latest' -Guid Auto -VersionSource PSGallery
+    New-ConfigurationModule -Type EmbeddedModule -HelpersOnly -Name 'PSSharedGoods' -Version 'Latest' -Guid Auto -VersionSource PSGallery
+    New-ConfigurationModule -Type EmbeddedModule -HelpersOnly -Name 'PSWriteColor' -Version 'Latest' -Guid Auto -VersionSource PSGallery
     New-ConfigurationModule -Type RequiredModule -Name 'PSWriteHTML' -Version 1.38.0 -Guid Auto
     New-ConfigurationModule -Type RequiredModule -Name 'PSEventViewer' -Version 4.0.0 -Guid Auto
 
-    New-ConfigurationModuleSkip -IgnoreFunctionName @(
+    # Report callbacks run inside nested HTML blocks. PingCastle uses a resolved executable path.
+    New-ConfigurationModuleSkip -ExternalCommandCallback @(
+        'Invoke-PingCastle:PingCastleExecutable'
+        'Show-WinADGroupMember:Conditions'
+        'Show-WinADGroupMemberOf:Conditions'
+        'Show-WinADSites:Conditions'
+        'Show-WinADTrust:Conditions'
+    ) -IgnoreFunctionName @(
         'ConvertTo-Excel'
     ) -IgnoreModuleName @(
         'PSWriteExcel', 'ActiveDirectory', 'Microsoft.PowerShell.Security',
@@ -98,7 +109,7 @@ Invoke-ModuleBuild -ModuleName 'ADEssentials' {
     # the packaged module. Live collection still fails clearly at the call site.
     New-ConfigurationCommand -ModuleName 'DNSServer'
 
-    New-ConfigurationBuild -Enable:$true -SignModule:$SignModule -MergeModuleOnBuild -CertificateThumbprint '92E95FB58EFFA6A4A75E77A33CDD6BFE6DD30F1A'
+    New-ConfigurationBuild -Enable:$true -SignModule:$SignModule -MergeModuleOnBuild -MergeFunctionsFromApprovedModules -CertificateThumbprint '92E95FB58EFFA6A4A75E77A33CDD6BFE6DD30F1A'
 
     $newConfigurationArtefactSplat = @{
         Type                = 'Unpacked'

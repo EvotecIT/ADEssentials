@@ -57,7 +57,7 @@
     Solution   = {
         New-HTMLSection -Invisible {
             New-HTMLPanel {
-                & $Script:ConfigurationACLOwners['Summary']
+                Invoke-Command -ScriptBlock $Script:ConfigurationACLOwners['Summary']
             }
             New-HTMLPanel {
                 New-HTMLChart {
