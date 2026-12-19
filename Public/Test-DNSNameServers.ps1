@@ -24,11 +24,21 @@
         [string] $Domain
     )
     if ($DomainController) {
-        $AllDomainControllers = (Get-ADDomainController -Server $Domain -Filter 'IsReadOnly -eq $false').HostName
+        $AllDomainControllers = @()
         try {
+            $AllDomainControllers = @(
+                Get-ADDomainController -Server $Domain -Filter 'IsReadOnly -eq $false' -ErrorAction Stop |
+                    ForEach-Object { if ($_.HostName) { $_.HostName.TrimEnd('.') } } |
+                    Sort-Object -Unique
+            )
             $Hosts = Get-DnsServerResourceRecord -ZoneName $Domain -ComputerName $DomainController -RRType NS -ErrorAction Stop
-            $NameServers = (($Hosts | Where-Object { $_.HostName -eq '@' }).RecordData.NameServer) -replace ".$"
-            $Compare = ((Compare-Object -ReferenceObject $AllDomainControllers -DifferenceObject $NameServers -IncludeEqual).SideIndicator -notin @('=>', '<='))
+            $NameServers = @(
+                $Hosts | Where-Object { $_.HostName -eq '@' -and $_.RecordData.NameServer } |
+                    ForEach-Object { $_.RecordData.NameServer.TrimEnd('.') } |
+                    Sort-Object -Unique
+            )
+            $Compare = $AllDomainControllers.Count -gt 0 -and $NameServers.Count -eq $AllDomainControllers.Count -and
+                -not (Compare-Object -ReferenceObject $AllDomainControllers -DifferenceObject $NameServers)
 
             [PSCustomObject] @{
                 DomainControllers = $AllDomainControllers
