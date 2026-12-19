@@ -35,11 +35,10 @@ Invoke-ModuleBuild -ModuleName 'ADEssentials' {
     }
     New-ConfigurationManifest @Manifest
 
-    New-ConfigurationModule -Type ApprovedModule -Name 'PSSharedGoods' -Version 'Latest' -Guid Auto -VersionSource PSGallery
-    New-ConfigurationModule -Type ApprovedModule -Name 'PSWriteColor' -Version 'Latest' -Guid Auto -VersionSource PSGallery
+    New-ConfigurationModule -Type RequiredModule -Name 'PSSharedGoods' -Version 'Latest' -Guid Auto -VersionSource PSGallery
+    New-ConfigurationModule -Type RequiredModule -Name 'PSWriteColor' -Version 'Latest' -Guid Auto -VersionSource PSGallery
     New-ConfigurationModule -Type RequiredModule -Name 'PSWriteHTML' -Version 1.38.0 -Guid Auto
     New-ConfigurationModule -Type RequiredModule -Name 'PSEventViewer' -Version 4.0.0 -Guid Auto
-    New-ConfigurationModule -Type ApprovedModule -Name @('Connectimo', 'PSUnifi', 'PSWebToolbox', 'PSMyPassword')
 
     New-ConfigurationModuleSkip -IgnoreFunctionName @(
         'ConvertTo-Excel'
@@ -99,7 +98,7 @@ Invoke-ModuleBuild -ModuleName 'ADEssentials' {
     # the packaged module. Live collection still fails clearly at the call site.
     New-ConfigurationCommand -ModuleName 'DNSServer'
 
-    New-ConfigurationBuild -Enable:$true -SignModule:$SignModule -MergeModuleOnBuild -MergeFunctionsFromApprovedModules -CertificateThumbprint '92E95FB58EFFA6A4A75E77A33CDD6BFE6DD30F1A'
+    New-ConfigurationBuild -Enable:$true -SignModule:$SignModule -MergeModuleOnBuild -CertificateThumbprint '92E95FB58EFFA6A4A75E77A33CDD6BFE6DD30F1A'
 
     $newConfigurationArtefactSplat = @{
         Type                = 'Unpacked'
