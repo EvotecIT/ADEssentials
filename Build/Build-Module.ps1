@@ -10,10 +10,6 @@
 
 Import-Module PSPublishModule -MinimumVersion '3.0.164' -Force -ErrorAction Stop
 
-if (-not (Get-Command New-ConfigurationModule -ErrorAction Stop).Parameters.ContainsKey('HelpersOnly')) {
-    throw 'Building ADEssentials requires a PSPublishModule version with New-ConfigurationModule -HelpersOnly.'
-}
-
 Invoke-ModuleBuild -ModuleName 'ADEssentials' {
     # Usual defaults as per standard module
     $Manifest = [ordered] @{
@@ -39,8 +35,8 @@ Invoke-ModuleBuild -ModuleName 'ADEssentials' {
     }
     New-ConfigurationManifest @Manifest
 
-    New-ConfigurationModule -Type EmbeddedModule -HelpersOnly -Name 'PSSharedGoods' -Version 'Latest' -Guid Auto -VersionSource PSGallery
-    New-ConfigurationModule -Type EmbeddedModule -HelpersOnly -Name 'PSWriteColor' -Version 'Latest' -Guid Auto -VersionSource PSGallery
+    New-ConfigurationModule -Type ApprovedModule -Name 'PSSharedGoods' -Version 'Latest' -Guid Auto -VersionSource PSGallery
+    New-ConfigurationModule -Type ApprovedModule -Name 'PSWriteColor' -Version 'Latest' -Guid Auto -VersionSource PSGallery
     New-ConfigurationModule -Type RequiredModule -Name 'PSWriteHTML' -Version 1.38.0 -Guid Auto
     New-ConfigurationModule -Type RequiredModule -Name 'PSEventViewer' -Version 4.0.0 -Guid Auto
 

@@ -7,7 +7,7 @@
 .PARAMETER ModulesPath
     Path to the extracted Modules directory.
 .EXAMPLE
-    pwsh -NoProfile -File ./Build/Test-EmbeddedHelpers.ps1 -ModulesPath ./Artefacts/Unpacked/Modules
+    pwsh -NoProfile -File ./Build/Test-ApprovedHelpers.ps1 -ModulesPath ./Artefacts/Unpacked/Modules
 #>
 [CmdletBinding()]
 param(
@@ -90,7 +90,7 @@ try {
     if (Get-Module PSSharedGoods, PSWriteColor) {
         throw 'A helper source was loaded at runtime.'
     }
-    Write-Output "Embedded helper checks passed on PowerShell $($PSVersionTable.PSVersion)."
+    Write-Output "Approved helper checks passed on PowerShell $($PSVersionTable.PSVersion)."
 } finally {
     $env:PSModulePath = $OriginalPath
 }
