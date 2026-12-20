@@ -7,7 +7,7 @@
 .PARAMETER ModulesPath
     Path to the extracted Modules directory.
 .EXAMPLE
-    pwsh -NoProfile -File ./Build/Test-ApprovedHelpers.ps1 -ModulesPath ./Artefacts/Unpacked/Modules
+    pwsh -NoProfile -File ./Tests/Integration/Test-ApprovedHelpers.ps1 -ModulesPath ./Artefacts/Unpacked/Modules
 #>
 [CmdletBinding()]
 param(
