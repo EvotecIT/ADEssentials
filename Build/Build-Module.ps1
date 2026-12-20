@@ -40,14 +40,7 @@ Invoke-ModuleBuild -ModuleName 'ADEssentials' {
     New-ConfigurationModule -Type RequiredModule -Name 'PSWriteHTML' -Version 1.38.0 -Guid Auto
     New-ConfigurationModule -Type RequiredModule -Name 'PSEventViewer' -Version 4.0.0 -Guid Auto
 
-    # Report callbacks run inside nested HTML blocks. PingCastle uses a resolved executable path.
-    New-ConfigurationModuleSkip -ExternalCommandCallback @(
-        'Invoke-PingCastle:PingCastleExecutable'
-        'Show-WinADGroupMember:Conditions'
-        'Show-WinADGroupMemberOf:Conditions'
-        'Show-WinADSites:Conditions'
-        'Show-WinADTrust:Conditions'
-    ) -IgnoreFunctionName @(
+    New-ConfigurationModuleSkip -IgnoreFunctionName @(
         'ConvertTo-Excel'
     ) -IgnoreModuleName @(
         'PSWriteExcel', 'ActiveDirectory', 'Microsoft.PowerShell.Security',
