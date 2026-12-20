@@ -66,7 +66,7 @@
                 if ($Script:ADEssentialsConfiguration[$T]['Summary']) {
                     $Script:Reporting[$T]['Summary'] = Invoke-Command -ScriptBlock $Script:ADEssentialsConfiguration[$T]['Summary']
                 }
-                & $Script:ADEssentialsConfiguration[$T]['Solution']
+                Invoke-Command -ScriptBlock $Script:ADEssentialsConfiguration[$T]['Solution']
             } -Online:$Online.IsPresent -ShowHTML:(-not $HideHTML) -FilePath $FilePath
         }
     }

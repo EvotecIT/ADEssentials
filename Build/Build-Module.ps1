@@ -39,7 +39,6 @@ Invoke-ModuleBuild -ModuleName 'ADEssentials' {
     New-ConfigurationModule -Type ApprovedModule -Name 'PSWriteColor' -Version 'Latest' -Guid Auto -VersionSource PSGallery
     New-ConfigurationModule -Type RequiredModule -Name 'PSWriteHTML' -Version 1.38.0 -Guid Auto
     New-ConfigurationModule -Type RequiredModule -Name 'PSEventViewer' -Version 4.0.0 -Guid Auto
-    New-ConfigurationModule -Type ApprovedModule -Name @('Connectimo', 'PSUnifi', 'PSWebToolbox', 'PSMyPassword')
 
     New-ConfigurationModuleSkip -IgnoreFunctionName @(
         'ConvertTo-Excel'
